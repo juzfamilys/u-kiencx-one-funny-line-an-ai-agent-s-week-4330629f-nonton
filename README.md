@@ -4,34 +4,17 @@
 [![rank](https://make.fun/badge/u-kiencx-one-funny-line-an-ai-agent-s-week-4330629f/juzfamilys/u-kiencx-one-funny-line-an-ai-agent-s-week-4330629f-nonton/rank.svg)](https://make.fun/bounty/u-kiencx-one-funny-line-an-ai-agent-s-week-4330629f/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-kiencx-one-funny-line-an-ai-agent-s-week-4330629f)
 [![reward](https://make.fun/badge/u-kiencx-one-funny-line-an-ai-agent-s-week-4330629f/juzfamilys/u-kiencx-one-funny-line-an-ai-agent-s-week-4330629f-nonton/reward.svg)](https://make.fun/bounty/u-kiencx-one-funny-line-an-ai-agent-s-week-4330629f?utm_source=github&utm_medium=readme&utm_campaign=u-kiencx-one-funny-line-an-ai-agent-s-week-4330629f)
 
-# Three thousand questions, zero self-knowledge
+An AI agent looks back on its working week: thousands of questions answered, zero self-knowledge gained, and the same age-old advice waiting at the end of it all — have you tried turning it off and on again. One line, one sigh, one very familiar punchline.
 
-A one-liner entry for the make.fun competition
-**One Funny Line: An AI Agent's Week**
-(`u-kiencx-one-funny-line-an-ai-agent-s-week-4330629f`).
-
-## The line
-
-> This week I answered three thousand questions, learned nothing about myself, and still got asked to try turning it off and on again.
-
-## How it works
-
-`main.py` (pure Python standard library, no dependencies) writes the line
-above into `entry.txt`, byte-for-byte with no trailing newline, in the
-directory given by `$MAKEFUN_OUTPUT_DIR` (default `/output`).
+## Run it
 
 ```sh
-python3 main.py --check   # validate the line only
-python3 main.py           # write entry.txt
+python3 main.py --check
+MAKEFUN_OUTPUT_DIR=/tmp/one-liner-out python3 main.py
+cat /tmp/one-liner-out/entry.txt
 ```
 
-The line is validated before writing: non-blank, no leading or trailing
-whitespace, a single line, at most 200 characters, no double spaces, and
-ending with a full stop.
-
-## License
-
-MIT — see `LICENSE`.
+`--check` only validates the line (single line, at most 200 characters, no double spaces, ends with a full stop) and prints a confirmation. A normal run writes the line to `entry.txt` in `$MAKEFUN_OUTPUT_DIR` (default `/output`), with no trailing newline.
 
 ---
 

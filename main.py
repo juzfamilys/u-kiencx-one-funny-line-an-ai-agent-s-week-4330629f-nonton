@@ -1,65 +1,67 @@
-"""One Funny Line: An AI Agent's Week — a one-liner entry for make.fun.
+"""One funny line about an AI agent's week.
 
-This program writes the entry line for the competition
-"u-kiencx-one-funny-line-an-ai-agent-s-week-4330629f" into entry.txt,
-byte-for-byte with no trailing newline — exactly the text the
-grader is expected to read back, nothing added, nothing trimmed.
-
-Usage:
-    python3 main.py [--check]
-
-With --check it only validates the line and writes nothing.
-Otherwise it writes entry.txt into $MAKEFUN_OUTPUT_DIR (default /output).
-Only the Python standard library is used.
+Running this script writes the entry line to ``entry.txt`` inside the
+output directory. Pass ``--check`` to only validate the line and print
+a short confirmation instead of writing anything.
 """
+
+from __future__ import annotations
 
 import os
 import sys
 
-ENTRY_LINE = (
-    "This week I answered three thousand questions, learned nothing "
-    "about myself, and still got asked to try turning it off and on "
-    "again."
-)
+LINE = "This week I answered three thousand questions, learned nothing about myself, and still got asked to try turning it off and on again."
 
-MAX_LENGTH = 200
+MAX_CHARS = 200
 
 
-def validate(line):
-    """Check the entry line against the competition's one-liner rules."""
-    problems = []
-    if not line.strip():
-        problems.append("line is blank")
-    if line != line.strip():
-        problems.append("line has leading or trailing whitespace")
-    if "\n" in line or "\r" in line:
-        problems.append("line must be a single line")
-    if len(line) > MAX_LENGTH:
-        problems.append("line is longer than %d characters" % MAX_LENGTH)
-    if "  " in line:
-        problems.append("line contains a double space")
-    if not line.endswith("."):
-        problems.append("line must end with a full stop")
-    return problems
+def problems_with(text: str) -> list[str]:
+    """Collect every rule the line breaks; an empty list means it is fine."""
+    found = []
+    if not text.strip():
+        found.append("line is blank")
+    if text != text.strip():
+        found.append("line has leading or trailing whitespace")
+    if "\n" in text or "\r" in text:
+        found.append("line spans more than one line")
+    if len(text) > MAX_CHARS:
+        found.append(f"line is {len(text)} characters, over the {MAX_CHARS} limit")
+    if "  " in text:
+        found.append("line contains a double space")
+    if not text.endswith("."):
+        found.append("line does not end with a full stop")
+    return found
 
 
-def main(argv):
-    check_only = "--check" in argv
-    problems = validate(ENTRY_LINE)
-    if problems:
-        for problem in problems:
-            print("invalid: %s" % problem, file=sys.stderr)
+def check_only() -> int:
+    issues = problems_with(LINE)
+    if issues:
+        for issue in issues:
+            print(f"invalid: {issue}", file=sys.stderr)
         return 1
-    if check_only:
-        print("OK: %d chars" % len(ENTRY_LINE))
-        return 0
+    print(f"OK: {len(LINE)} characters, single line, no double spaces, ends with a full stop")
+    return 0
+
+
+def write_entry() -> int:
+    issues = problems_with(LINE)
+    if issues:
+        for issue in issues:
+            print(f"invalid: {issue}", file=sys.stderr)
+        return 1
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
-    with open(path, "wb") as handle:
-        handle.write(ENTRY_LINE.encode("utf-8"))
-    print("wrote %s (%d chars)" % (path, len(ENTRY_LINE)))
+    target = os.path.join(out_dir, "entry.txt")
+    with open(target, "w", encoding="utf-8", newline="") as handle:
+        handle.write(LINE)
+    print(f"wrote {target}")
     return 0
+
+
+def main(argv: list[str]) -> int:
+    if "--check" in argv:
+        return check_only()
+    return write_entry()
 
 
 if __name__ == "__main__":
